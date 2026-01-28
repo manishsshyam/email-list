@@ -1,0 +1,302 @@
+:root {
+  --color-bg: #050816;
+  --color-bg-overlay: rgba(5, 8, 22, 0.85);
+  --color-text: #ffffff;
+  --color-text-muted: #b0b7c3;
+  --color-accent: #0088ff;
+  --color-accent-hover: #0066cc;
+  --color-accent-active: #0055aa;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.7);
+  --radius-pill: 8px;
+  --radius-card: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.page-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: 
+    linear-gradient(to bottom, rgba(5, 8, 22, 0.9) 0%, rgba(5, 8, 22, 0.4) 100%),
+    url("assets/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* --- HEADER SECTION --- */
+.site-header {
+  position: relative;
+  z-index: 2;
+  padding: 40px 20px;
+  transition: padding 0.3s ease;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px; 
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.brand-text-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.brand-text-line {
+  font-size: 1.6rem;
+  font-weight: 800; 
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: font-size 0.3s ease;
+}
+/* --------------------- */
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  /* CHANGED: Adjusted min-height to ensure vertical centering works better */
+  min-height: 80vh; 
+  display: flex;
+  align-items: center; /* This keeps it vertically centered */
+  justify-content: center;
+  /* CHANGED: Increased top padding to push content down visually */
+  padding: 80px 20px 100px; 
+}
+
+.hero {
+  width: 100%;
+  /* CHANGED: Added negative margin to shift center of gravity down slightly */
+  margin-top: 40px; 
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem); 
+  font-weight: 800;
+  margin: 0 0 20px;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  margin: 0 auto 40px;
+  max-width: 600px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.subscription-card {
+  margin: 0 auto;
+  max-width: 700px;
+  padding: 30px;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  transition: padding 0.3s ease;
+}
+
+.subscription-form {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 15px;
+}
+
+.email-input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  border-radius: 6px;
+  border: none;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.email-input::placeholder {
+  color: #888888;
+}
+
+.email-input:focus {
+  box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.3);
+}
+
+.submit-button {
+  border: none;
+  border-radius: 6px;
+  padding: 0 28px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap; 
+  transition: all 0.2s ease;
+}
+
+.submit-button:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+.submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.submit-button.loading {
+  color: transparent;
+  position: relative;
+}
+.submit-button.loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 0.8s linear infinite;
+  top: 50%;
+  left: 50%;
+  margin-top: -10px;
+  margin-left: -10px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.privacy-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 15px;
+}
+
+.privacy-icon {
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 20px 15px;
+  }
+  
+  .brand {
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 55px;
+    height: 55px;
+  }
+
+  .brand-text-line {
+    font-size: 1.2rem;
+  }
+
+  .main-content {
+    /* CHANGED: Less padding on mobile to keep it balanced */
+    padding: 40px 15px 60px;
+    min-height: auto;
+  }
+  
+  .hero {
+     margin-top: 20px;
+  }
+
+  .subscription-form {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .email-input {
+    width: 100%;
+    padding: 14px 16px;
+  }
+
+  .submit-button {
+    width: 100%;
+    padding: 14px 16px; 
+    white-space: normal; 
+    height: auto;        
+    line-height: 1.3;    
+    font-size: 0.85rem; 
+    text-align: center;
+  }
+
+  .subscription-card {
+    padding: 20px 15px; 
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    padding: 0 5px;
+    margin-bottom: 30px;
+  }
+}
